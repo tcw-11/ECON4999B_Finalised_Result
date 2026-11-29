@@ -26,7 +26,7 @@ The group needs a private research repository before estimation. The proposal fi
 - Group names and GitHub usernames.
 - The first issue-branch-PR loop. This note is the source for issue 001.
 - The decisions in `config/analysis.json` whose value is still null. Timing is already set to the year \(t-1\) lag.
-- `scripts/pipeline/clean_data.py` still halts. The tables in `cleaned/` were imported from the analysis repository, not regenerated here.
+- `scripts/pipeline/clean_data.py` still halts. The tables in `cleaned/` are not regenerated here.
 
 ## Verified on this machine
 
@@ -35,9 +35,9 @@ The group needs a private research repository before estimation. The proposal fi
 - `bash build.sh html` and `bash build.sh pdf` both create the paper and the codebook.
 - The PDF engine is `xelatex`, because `paper.qmd` contains the Unicode minus U+2212 and `pdflatex` rejects it.
 
-## Data imported from the analysis repository
+## Local data
 
-See note 002. `input/` and `cleaned/` were copied from `econ4999b_research`. Both folders stay gitignored: the recipe is tracked, the data is not.
+See note 002. `input/` and `cleaned/` stay gitignored: the recipe is tracked, the data is not.
 
 ## Next session
 
