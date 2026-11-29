@@ -1,0 +1,92 @@
+{
+  "project": {
+    "course": "ECON 4999B",
+    "title": "Effect of Institutional Quality on Exchange Rates in Developing Countries under Geopolitical Shocks after the 1990s",
+    "question": "Does institutional quality cushion the bilateral dollar exchange rate of developing countries when geopolitical risk rises?"
+  },
+  "sample": {
+    "earliest_year": 1990,
+    "country_scope": "developing",
+    "numeraire": "USD"
+  },
+  "outcomes": {
+    "regression_outcome": "financial_account_balance",
+    "question_outcome": "bilateral_exchange_rate_versus_usd"
+  },
+  "institutions": {
+    "source": "wgi",
+    "available_dimensions": ["va", "pv", "ge", "rq", "rl", "cc"],
+    "higher_means": "better perceived institutions",
+    "treated_group": "unfavorable",
+    "timing": "lagged annual score from year t-1"
+  },
+  "gpr": {
+    "source": "caldara_iacoviello_2022",
+    "variation": "common across countries within a period",
+    "index_base": 100,
+    "index_base_window": "1985-2019"
+  },
+  "models": [
+    "model_1_two_period_did",
+    "model_2a_interaction_with_time_fe",
+    "model_2b_interaction_without_time_fe"
+  ],
+  "random_seed": 42,
+  "open_decisions": [
+    {
+      "id": "wgi_dimensions",
+      "question": "Which two or three WGI dimensions enter the institution score?",
+      "value": null
+    },
+    {
+      "id": "institution_timing",
+      "question": "Is the institution score one pre-shock value per country, or the lag from year t-1?",
+      "value": "lagged annual score from year t-1"
+    },
+    {
+      "id": "binary_cutoff",
+      "question": "What cutoff codes a country as an unfavorable institution in Model 1?",
+      "value": null
+    },
+    {
+      "id": "did_shock_window",
+      "question": "Which geopolitical episode, and which before and after window, defines Post in Model 1?",
+      "value": null
+    },
+    {
+      "id": "developing_rule",
+      "question": "Which income classification and which vintage define the developing-country sample?",
+      "value": null
+    },
+    {
+      "id": "frequency_alignment",
+      "question": "How are monthly GPR and exchange rates aligned with annual WGI and capital flows?",
+      "value": null
+    },
+    {
+      "id": "fx_quote",
+      "question": "Is the bilateral rate local currency per USD, or USD per local currency?",
+      "value": null
+    },
+    {
+      "id": "capital_flow_sign",
+      "question": "Which sign of the financial-account balance denotes an inflow?",
+      "value": null
+    },
+    {
+      "id": "control_series",
+      "question": "Which published series measure trade openness, capital-account openness, the US interest rate, and US GDP?",
+      "value": null
+    },
+    {
+      "id": "exchange_rate_equation",
+      "question": "What is the second-stage equation linking capital flows to the bilateral exchange rate?",
+      "value": null
+    },
+    {
+      "id": "parallel_trends",
+      "question": "How will Model 1 check parallel trends before the shock window?",
+      "value": null
+    }
+  ]
+}

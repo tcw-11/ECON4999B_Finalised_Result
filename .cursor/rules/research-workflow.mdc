@@ -1,0 +1,18 @@
+---
+description: Guardrails for the ECON 4999B institutions and exchange-rate repository
+alwaysApply: true
+---
+
+# Research workflow
+
+Read `docs/issue/` and `docs/spec/empirical_strategy.md` before changing the project.
+
+Before an edit or a command, state the issue, give a plan of at most six bullets, and wait for approval. Keep the reply to the diff, the command, and the result.
+
+Git write operations need explicit approval: `git add`, `git commit`, `git pull`, and `git push`. Do not run `git reset --hard`, `git push --force`, `git clean -fd`, or `git rebase`.
+
+Create a file only when it was requested or included in an approved plan. Put disposable scripts in `scripts/temporary/`.
+
+Do not edit files in `input/`. Do not invent values for null fields in `config/analysis.json`. Do not write estimated coefficients into `paper.qmd` by hand. Equations change first in `docs/spec/empirical_strategy.md`.
+
+Do not commit `.env` files, API keys, or personal data.

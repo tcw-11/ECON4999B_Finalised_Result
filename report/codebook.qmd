@@ -1,0 +1,103 @@
+---
+title: "Codebook"
+subtitle: "Cleaned tables for the institutions and exchange-rate project"
+author: "ECON 4999B group project"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+  pdf:
+    toc: true
+    pdf-engine: xelatex
+execute:
+  echo: false
+  warning: false
+---
+
+Cleaned tables follow Third Normal Form. Each fact is stored once: a country name on the country, a currency name on the currency, and a country-year measurement on the country-year. Derived series, including lags, growth rates, dummies, and interactions, are written to `output/` rather than stored here.
+
+The table list is `config/codebook.json`. Summaries below are computed from files in `cleaned/` when those files exist.
+
+```{python}
+#| label: setup
+#| include: false
+
+import json
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import Markdown, display
+
+
+def find_root() -> Path:
+    here = Path.cwd().resolve()
+    for candidate in (here, *here.parents):
+        if (candidate / "config" / "codebook.json").is_file():
+            return candidate
+    raise FileNotFoundError("config/codebook.json not found")
+
+
+ROOT = find_root()
+tables = json.loads(
+    (ROOT / "config" / "codebook.json").read_text(encoding="utf-8")
+)["tables"]
+```
+
+## Planned tables
+
+```{python}
+#| label: planned-tables
+
+overview = pd.DataFrame(
+    {
+        "File": [table["filename"] for table in tables],
+        "Primary key": [", ".join(table["primary_key"]) for table in tables],
+        "Description": [table["description"] for table in tables],
+    }
+)
+display(Markdown(overview.to_markdown(index=False)))
+```
+
+## Variables
+
+```{python}
+#| label: variables
+
+variable_rows = []
+for table in tables:
+    for column in table["columns"]:
+        variable_rows.append(
+            {
+                "File": table["filename"],
+                "Variable": column["name"],
+                "Type": column["type"],
+                "Unit": column["unit"],
+                "Description": column["description"],
+            }
+        )
+variables = pd.DataFrame(variable_rows)
+display(Markdown(variables.to_markdown(index=False)))
+```
+
+## Summaries from the data layers
+
+```{python}
+#| label: summaries
+
+sections = []
+for table in tables:
+    path = ROOT / table.get("path", f"cleaned/{table['filename']}")
+    layer = table.get("layer", "primitive")
+    if not path.is_file():
+        sections.append(f"### {table['filename']}\n\nFile not built yet.")
+        continue
+    frame = pd.read_csv(filepath_or_buffer=path, low_memory=False)
+    summary = frame.describe(include="all").transpose().reset_index(names="variable")
+    sections.append(
+        f"### {table['filename']}\n\n"
+        f"Layer: `{layer}` at `{table.get('path', path)}`. {len(frame):,} rows.\n\n"
+        f"{summary.to_markdown(index=False)}"
+    )
+display(Markdown("\n\n".join(sections)))
+```

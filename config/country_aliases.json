@@ -1,0 +1,32 @@
+{
+  "notes": "Maps provider labels onto the canonical country names used in cleaned/. Add an entry only when a provider spells a country differently; joins elsewhere assume exact canonical names.",
+  "aliases": {
+    "Egypt, Arab Republic of": "Egypt",
+    "Korea, Republic of": "South Korea",
+    "Taiwan Province of China": "Taiwan",
+    "Türkiye, Republic of": "Turkey",
+    "Türkiye": "Turkey",
+    "Turkey, Republic of": "Turkey",
+    "Hong Kong Special Administrative Region, People's Republic of China": "Hong Kong",
+    "China, People's Republic of": "China",
+    "Vietnam, Socialist Republic of": "Vietnam",
+    "Viet Nam": "Vietnam",
+    "Slovak Republic": "Slovakia",
+    "Russian Federation": "Russia",
+    "Iran, Islamic Republic of": "Iran",
+    "Congo, Republic of": "Congo",
+    "Congo, Democratic Republic of the": "DR Congo",
+    "Bahamas, The": "Bahamas",
+    "Gambia, The": "Gambia",
+    "Lao People's Democratic Republic": "Laos",
+    "Tanzania, United Republic of": "Tanzania",
+    "Venezuela, República Bolivariana de": "Venezuela",
+    "Syrian Arab Republic": "Syria",
+    "Kyrgyz Republic": "Kyrgyzstan",
+    "Myanmar": "Myanmar",
+    "Naoero, Republic of": "Nauru",
+    "Egypt, Arab Rep.": "Egypt",
+    "Korea, Rep.": "South Korea",
+    "Taiwan, China": "Taiwan"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "notes": "Filenames below are the files actually present in input/. Subfolder entries are directories holding one download per country. The cleaning stage reads these names; it does not download anything.",
+  "sources": [
+    {
+      "id": "wgi",
+      "expected_filename": "wgi/wgidataset_with_sourcedata-2026.xlsx",
+      "provider": "World Bank, Worldwide Governance Indicators, 2026 update",
+      "url": "https://www.govindicators.org/",
+      "frequency": "annual",
+      "citation_key": "worldbank2026wgi",
+      "required": true,
+      "download_date": null,
+      "feeds": ["wgi.csv"]
+    },
+    {
+      "id": "gpr",
+      "expected_filename": "data_gpr_export.xls",
+      "provider": "Caldara and Iacoviello geopolitical risk index",
+      "url": "https://www.matteoiacoviello.com/gpr.htm",
+      "frequency": "monthly",
+      "citation_key": "caldara2022",
+      "required": true,
+      "download_date": null,
+      "feeds": ["gpr_index.csv", "gpr_country.csv"]
+    },
+    {
+      "id": "financial_account",
+      "expected_filename": "capital_outflow/",
+      "provider": "IMF balance of payments, financial account. Two IMF.STA BOP exports plus a workbook.",
+      "url": "https://data.imf.org/",
+      "frequency": "quarterly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["capital_flow.csv"]
+    },
+    {
+      "id": "exchange_rate",
+      "expected_filename": "FX.csv",
+      "provider": "IMF.STA ER (4.0.1), domestic currency per US dollar, end of period",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["fx_rate.csv"]
+    },
+    {
+      "id": "reer",
+      "expected_filename": "Effective exchange rate raw.csv",
+      "provider": "BIS effective exchange rate export. Same content as WS_EER_csv_col.csv.",
+      "url": "https://www.bis.org/statistics/eer.htm",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["replication_cleaned/country_month.csv"]
+    },
+    {
+      "id": "reer_duplicate",
+      "expected_filename": "WS_EER_csv_col.csv",
+      "provider": "Byte-identical duplicate of the BIS export above",
+      "url": "https://www.bis.org/statistics/eer.htm",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": false,
+      "download_date": null,
+      "feeds": []
+    },
+    {
+      "id": "policy_rate",
+      "expected_filename": "Policy rate/",
+      "provider": "Central-bank policy rates, one workbook per economy (18 files)",
+      "url": "https://www.bis.org/statistics/cbpol.htm",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["policy_rate.csv"]
+    },
+    {
+      "id": "inflation",
+      "expected_filename": "inflation/",
+      "provider": "Year-on-year inflation, one workbook per economy (17 files)",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["inflation.csv"]
+    },
+    {
+      "id": "monthly_cpi",
+      "expected_filename": "monthly CPI.xlsx",
+      "provider": "Monthly consumer price index, per country sheet",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["cpi_values_3nf.csv", "CPI-calculated inflation.csv"]
+    },
+    {
+      "id": "industrial_production",
+      "expected_filename": "Real industrial production.csv",
+      "provider": "IMF.STA PI (2.0.0), industrial production index",
+      "url": "https://data.imf.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["industrial_production.csv"]
+    },
+    {
+      "id": "oil_price",
+      "expected_filename": "Oil Price.csv",
+      "provider": "FRED WTI spot price",
+      "url": "https://fred.stlouisfed.org/series/WTISPLC",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["oil_price.csv"]
+    },
+    {
+      "id": "oil_imports",
+      "expected_filename": "monthly oil import.xlsx",
+      "provider": "Monthly oil imports by economy",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["imports.csv", "oil_import_hp_cycle.csv"]
+    },
+    {
+      "id": "nominal_exports",
+      "expected_filename": "monthly nominal export.xlsx",
+      "provider": "Monthly nominal exports by economy",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["real_export.csv"]
+    },
+    {
+      "id": "vix",
+      "expected_filename": "VIX.xlsx",
+      "provider": "CBOE volatility index",
+      "url": "https://fred.stlouisfed.org/series/VIXCLS",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["vix.csv"]
+    },
+    {
+      "id": "gepu",
+      "expected_filename": "Global_Policy_Uncertainty_Data.xlsx",
+      "provider": "Global economic policy uncertainty index",
+      "url": "https://www.policyuncertainty.com/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["gepu_current.csv"]
+    },
+    {
+      "id": "financial_development",
+      "expected_filename": "Financial Development Data.xlsx",
+      "provider": "IMF financial development index",
+      "url": "https://data.imf.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["financial_development.csv"]
+    },
+    {
+      "id": "public_debt",
+      "expected_filename": "debt to GDP.csv",
+      "provider": "General government gross debt, percent of GDP",
+      "url": "https://data.imf.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null,
+      "feeds": ["debt_gdp.csv"]
+    },
+    {
+      "id": "reer_workbook",
+      "expected_filename": "real effective exchange rate.xlsx",
+      "provider": "Real effective exchange rate workbook",
+      "url": "https://www.bis.org/statistics/eer.htm",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": false,
+      "download_date": null,
+      "feeds": []
+    },
+    {
+      "id": "oil_shocks_imf",
+      "expected_filename": null,
+      "provider": "Oil-related geopolitical shocks, IMF. Workbook is held in cleaned/, not input/.",
+      "url": "https://www.imf.org/",
+      "frequency": "event",
+      "citation_key": null,
+      "required": false,
+      "download_date": null,
+      "feeds": []
+    }
+  ]
+}

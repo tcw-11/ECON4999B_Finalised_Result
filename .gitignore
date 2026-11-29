@@ -1,0 +1,68 @@
+# Python environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+
+# OS files
+.DS_Store
+
+# Raw provider files. Track the folder note, not the downloads.
+input/*
+!input/README.md
+!input/.gitkeep
+
+# Regenerated 3NF tables.
+cleaned/*
+!cleaned/README.md
+!cleaned/.gitkeep
+
+# Replication inputs copied from the analysis repository.
+econ4999b_literature_review/
+
+# Regenerated estimates and figures. build.sh recreates them.
+output/*
+# The deck embeds these figures and no script here regenerates them, so they
+# are tracked; an empty or missing one renders as a blank slide.
+!output/figures/
+!output/figures/*.png
+!output/estimate/
+output/estimate/*
+!output/estimate/.gitkeep
+!output/data_description/
+output/data_description/*
+!output/data_description/.gitkeep
+
+# Estimation code lives in scripts/report/. Anything in output/ is a result,
+# including the analysis scripts kept there as a local working set.
+
+# Quarto and LaTeX renders
+.quarto/
+**/*_files/
+**/*_cache/
+paper.html
+paper.pdf
+report/codebook.html
+report/codebook.pdf
+master_presentation.html
+master_presentation.pptx
+master_presentation_files/
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Disposable scripts
+scripts/temporary/*
+!scripts/temporary/.gitkeep
+
+# Literature PDFs stay local; references.bib is the tracked record.
+docs/literature/*.pdf
