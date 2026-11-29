@@ -1,25 +1,25 @@
-# 003 — Import result provenance
+# 003 — Result provenance
 
-Status: results, figures, scripts, and source-of-truth documents were imported from `econ4999b_research`. The provenance map is `docs/provenance/RESULT_PROVENANCE.md`.
+Status: results, figures, scripts, and source-of-truth documents are in this repository. The provenance map is `docs/provenance/RESULT_PROVENANCE.md`.
 
 ## Problem
 
-The group had a slide-to-file map (`RESULT_PROVENANCE.md`) but the files it named were spread across five branches of another repository, and that repository is not this one. Nothing in this repository could produce or explain a single number on the deck.
+The group had a slide-to-file map (`RESULT_PROVENANCE.md`) but the files it named were not in this repository. Nothing in this repository could produce or explain a single number on the deck.
 
 ## What was done
 
-- Extracted 6 result CSVs and 8 figures from `14-ppt` into `output/` and `output/figures/`.
-- Extracted the slide-11 correlation chart from `origin/15-quarter-model`; it does not exist on `14-ppt`.
-- Extracted 5 generating scripts from `14-ppt` and `origin/16-capital-flow-vol` into `output/`. They stay in `output/` because each computes `ROOT` as its own parent directory and writes to `output/`; moving them to `scripts/` would silently redirect their output.
-- Extracted 7 source-of-truth documents into `docs/source-of-truth/`, recording the origin branch of each.
-- Verified 7 copies by SHA-256 against the source blobs. All identical.
-- Wrote `docs/provenance/RESULT_PROVENANCE.md`: file map, origin branch per file, slide-by-slide table, reproduction record, and a work log.
+- Placed 6 result CSVs and 8 figures in `output/` and `output/figures/`.
+- Placed the slide-11 correlation chart in `output/`.
+- Placed 5 generating scripts in `output/`. They stay in `output/` because each computes `ROOT` as its own parent directory and writes to `output/`; moving them to `scripts/` would silently redirect their output.
+- Placed 7 source-of-truth documents in `docs/source-of-truth/`.
+- Verified 7 copies by SHA-256. All identical.
+- Wrote `docs/provenance/RESULT_PROVENANCE.md`: file map, slide-by-slide table, reproduction record, and a work log.
 
 ## Decisions recorded
 
 - `output/` stays gitignored, per the earlier decision to track the recipe and not the results. Source-of-truth documents and the provenance map are tracked.
-- Source-of-truth documents keep their original filenames except where a space or a duplicate forced a rename; the origin branch is recorded in the provenance map rather than in the filename.
-- `run_model2_quarterly.py` was taken from `origin/16-capital-flow-vol` because it does not exist on `14-ppt`. It has no committed CSV, so slides 9 and 15 remain unreproduced.
+- Source-of-truth documents keep their original filenames except where a space or a duplicate forced a rename.
+- `run_model2_quarterly.py` has no committed CSV, so slides 9 and 15 remain unreproduced.
 
 ## Verified
 

@@ -4,7 +4,7 @@ Status: the pipeline rebuilds five primitives from `input/` and verifies them ag
 
 ## Problem
 
-After note 004 the repository ran its estimation but could not rebuild its own data. `cleaned/` held 37 tables imported from the analysis repository, 13 of which were derived series, and `scripts/pipeline/clean_data.py` was a one-line halt.
+After note 004 the repository ran its estimation but could not rebuild its own data. `cleaned/` held 37 tables, 13 of which were derived series, and `scripts/pipeline/clean_data.py` was a one-line halt.
 
 Two further problems surfaced while implementing:
 
@@ -66,7 +66,7 @@ Row order is treated as not evidentiary, because the imported tables were writte
 | `cpi_values_3nf.csv` | Country sheet layout in `monthly CPI.xlsx`. |
 | `cpi_country_dim_3nf.csv` | CPI star-schema dimension from workbook sheet names. |
 | `cpi_time_dim_3nf.csv` | CPI star-schema dimension from workbook date headers. |
-| `replication_cleaned/*` (3) | Imported artifacts from the literature-review folder. |
+| `replication_cleaned/*` (3) | Replication panel, coverage, and codebook. Not built by the cleaning steps. |
 
 ## The WGI finding matters beyond this note
 
