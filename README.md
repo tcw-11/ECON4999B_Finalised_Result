@@ -20,7 +20,7 @@ The proposal this repository implements is `master_presentation.qmd`, which rend
 | `scripts/report/run_capital_flow_wgi.py` | Works. |
 | `scripts/report/run_capital_flow_volatility_wgi.py` | Works. Needs `econ4999b_literature_review/replication/output/panel.csv`. |
 | `scripts/report/run_model2_quarterly.py` | Works. Needs `cleaned/data_for_quarter_model.csv`. |
-| `scripts/report/run_equation2_equation3_two_stage.py` | **Does not run.** Needs `cleaned/exports_three_category.csv`, which exists on no branch of the source repository. |
+| `scripts/report/run_equation2_equation3_two_stage.py` | **Does not run.** Needs `cleaned/exports_three_category.csv`, which is not in this repository. |
 | `bash build.sh data` | Partial. Rebuilds and verifies 5 primitives, then stops at the still-stubbed `estimate_model.py`. |
 
 
@@ -158,9 +158,9 @@ mkdir -p econ4999b_literature_review/replication/output
 # cleaned/data_for_quarter_model.csv
 ```
 
-Both files were copied from the analysis repository. They are not regenerated here yet.
+Both files are present locally. They are not regenerated here yet.
 
-`scripts/report/run_equation2_equation3_two_stage.py` needs `cleaned/exports_three_category.csv`, which no branch of the source repository contains.
+`scripts/report/run_equation2_equation3_two_stage.py` needs `cleaned/exports_three_category.csv`, which is not in this repository.
 
 ## Data
 

@@ -16,7 +16,7 @@ An audit found the repository looked like a working project but was not one:
 ## What was done
 
 - Added `openpyxl>=3.1`, `numpy>=1.26`, `scipy>=3.11` via `uv add`, so `pyproject.toml` and `uv.lock` stay in step.
-- Imported the two missing modules from `14-ppt`, closing the import graph.
+- Added the two missing modules, closing the import graph.
 - Copied `econ4999b_literature_review/replication/output/panel.csv` (4.4 MB) and `cleaned/data_for_quarter_model.csv` (3.0 MB), both gitignored.
 - Moved all 7 scripts from `output/` to `scripts/report/` with `git mv`, and changed `ROOT` to resolve two levels up so results still land in `output/`.
 - Replaced both hardcoded Windows paths with `os.path` expressions relative to `__file__`.
@@ -24,7 +24,7 @@ An audit found the repository looked like a working project but was not one:
 - Changed `missing_raw_sources()` to accept directories, so the pipeline reports the truth: inputs are present, cleaning is unimplemented.
 - Added `test_sources_describe_files_that_exist`, which fails if a required source names a path that is not on disk.
 - Rewrote the `README.md` status, repository map, and data sections to match reality.
-- Pulled the fuller `model1.md` (647 lines) and `Correlation_GPR_REER.md` (278 lines) from `origin/paper`, keeping the branch-15 versions alongside.
+- Added the fuller `model1.md` (647 lines) and `Correlation_GPR_REER.md` (278 lines) alongside the shorter copies.
 
 ## Verified
 
@@ -36,7 +36,7 @@ An audit found the repository looked like a working project but was not one:
 
 ## Still not runnable
 
-1. `scripts/report/run_equation2_equation3_two_stage.py` needs `cleaned/exports_three_category.csv`. That file exists on **no branch** of the source repository, so slide 12 cannot be reproduced from any commit.
+1. `scripts/report/run_equation2_equation3_two_stage.py` needs `cleaned/exports_three_category.csv`. That file is not in this repository, so slide 12 cannot be reproduced from any commit.
 2. `scripts/pipeline/clean_data.py` still halts. `cleaned/` is imported, not regenerated.
 3. A fresh clone has no data: `input/`, `cleaned/`, `output/`, and the two local inputs are all gitignored.
 
