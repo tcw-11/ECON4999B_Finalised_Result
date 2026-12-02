@@ -1,0 +1,19 @@
+{
+  "paper": "Can Institutions Buffer for Emerging Market Exchange Rates",
+  "panel": "cleaned/country_month.csv",
+  "wgi": "cleaned/wgi.csv",
+  "gpr_standardization": {
+    "start": "2000-01-01",
+    "end": "2023-12-01",
+    "divisor": "sample standard deviation, n - 1"
+  },
+  "dimensions": ["va", "pv", "ge", "rq", "rl", "cc"],
+  "monthly_window": ["2002-02-01", "2022-01-01"],
+  "quarterly_window": ["2002Q2", "2022Q1"],
+  "annual_window": [2002, 2021],
+  "capital_flow_quarterly_window": ["2000-Q2", "2023-Q4"],
+  "emerging_flag": "Emerging",
+  "cluster": "country",
+  "variance_factor": "G/(G-1) * (N-1)/(N-k)",
+  "pvalue": "two-sided t with G-1 degrees of freedom"
+}
